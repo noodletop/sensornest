@@ -8,3 +8,10 @@ vi.mock('@/api', () => ({
     delete: vi.fn(() => Promise.resolve({ data: {} })),
   },
 }));
+
+// jsdom has no ResizeObserver, which Quasar uses since 2.36.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
